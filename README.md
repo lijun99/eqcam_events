@@ -27,6 +27,8 @@ events/<event_id>/
   map.html, map.png             the map: cameras colored by severity, filters by tag, the tile and the video
                                 links (online, at the window of the detections) in each popup
   survey.csv, survey.json       one row per camera: the motion, the findings, the video window
+  survey.html, videos.html      the tables as pages (sortable, filtered by text; the CSV to download);
+                                rebuilt with the index
   event.json, videos.csv        the event and the cameras (videos.csv: video_url, where the videos are online)
   metrics.json, tasks.json      the motion measured by eqcam prepare
   findings/<stage>/<id>.json    the review of each camera
@@ -35,7 +37,7 @@ events/<event_id>/
   vibration.html, arrivals.html maps of the camera vibration and of the P and S arrivals (for scientific use)
   vibration_data/, .zip         the data for further analysis: per camera the motion and the spectra (CSV),
                                 cameras.json (locations, mounts, picks, stream delays), event.json, README.txt
-scripts/add_event.py            adds an eqcam run and rebuilds index.html
+scripts/add_event.py            adds an eqcam run and rebuilds index.html and the table pages
 ```
 
 The videos and the full-resolution frames are not stored here; the maps link the videos online (`video_url`).
