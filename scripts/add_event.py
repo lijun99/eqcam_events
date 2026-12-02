@@ -6,9 +6,11 @@
 
 <run> is the --out folder of eqcam (with event.json, survey.json, map.html, cameras/ ...), after eqcam report,
 which blurs the people in the tiles from the people_boxes of the review. Published: the map, the survey, the
-event, the metrics, the review findings, and per camera the tile (people blurred) and the motion plot; with
-eqcam report --vibration, the vibration and arrivals maps, their figures, and the data for further analysis
-(vibration_data/ and vibration_data.zip: the camera motion and spectra, no images). Not
+event, the metrics, the review findings, per camera the tile (people blurred) and the motion plot, and the
+products for the shaking-map and response products (products/: its page index.html, the ShakeMap station data
+eqcam_dat.xml, the intensities, the impacts); after eqcam analyze, the vibration (and arrivals) maps, their figures,
+vibration.csv and the data for further analysis (vibration_data/ and vibration_data.zip: the camera motion and
+spectra, no images). Not
 published: the full-resolution frames, the originals, the videos (the map links them online, from video_url) and
 motion.npz. Local paths are removed. A run whose review boxed people that were not blurred is refused.
 The tables (survey.csv, videos.csv) are also published as pages (survey.html, videos.html: sortable, filtered by
@@ -27,9 +29,10 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EVENTS = os.path.join(ROOT, 'events')
 TOP_FILES = ('map.html', 'map.png', 'survey.csv', 'survey.json', 'event.json', 'metrics.json', 'tasks.json',
-             'vibration.html', 'vibration_summary.png',          # the vibration ones if eqcam report --vibration
+             'vibration.html', 'vibration_summary.png', 'vibration.csv',   # the analysis, if eqcam analyze
              'arrivals.html', 'arrivals_summary.png', 'vibration_data.zip')
-TOP_DIRS = ('vibration_data',)                                   # the data for further analysis, copied whole
+TOP_DIRS = ('products',                                          # the products for ShakeMap and responders
+            'vibration_data')                                    # the data for further analysis, copied whole
 CAMERA_FILES = ('tile.jpg', 'motion.png', 'vibration.png', 'vibration.json', 'arrivals.png')
 INPUT_FILES = ('videos.csv',)
 # the notice on the maps: a header that folds it (folded at first on phones, narrow or touch screens, so that it
@@ -110,20 +113,22 @@ def add_event(run, inputs=None, force=False):
             shutil.copytree(os.path.join(run, name), os.path.join(dest, name))
     for page in ('map.html', 'vibration.html', 'arrivals.html'):
         add_notice(os.path.join(dest, page))
+    add_notice(os.path.join(dest, 'products', 'index.html'), up='../../../')
     check_no_local_paths(dest)
     print(f'added {eid} -> {os.path.relpath(dest, ROOT)}')
     return eid
 
 
-def add_notice(path):
-    """The notice (research prototype, unverified, rights and removal requests) on the map page"""
+def add_notice(path, up='../../'):
+    """The notice (research prototype, unverified, rights and removal requests) on a page; up: the way from the
+    page to the root of the site"""
     if not os.path.exists(path):
         return
     with open(path) as f:
         page = f.read()
     if 'id="eqcam-notice"' not in page and '</body>' in page:
         with open(path, 'w') as f:
-            f.write(page.replace('</body>', NOTICE + '</body>', 1))
+            f.write(page.replace('</body>', NOTICE.replace('../../about.html', up + 'about.html') + '</body>', 1))
 
 
 def check_masked(run):
@@ -144,7 +149,7 @@ def check_no_local_paths(dest):
     home = os.path.expanduser('~')
     for folder, _, files in os.walk(dest):
         for name in files:
-            if name.endswith(('.json', '.html', '.csv')):
+            if name.endswith(('.json', '.geojson', '.html', '.csv', '.xml', '.txt')):
                 with open(os.path.join(folder, name), errors='ignore') as f:
                     if home in f.read():
                         sys.exit(f'{os.path.join(folder, name)} still contains a local path ({home}); not published')
@@ -247,8 +252,9 @@ def write_table(folder, eid, event, src, dst, title):
     sub = ' &middot; '.join(x for x in (f'M{mag:.1f}' if isinstance(mag, (int, float)) else '',
                                         e(event.get('place') or ''), f'{e(when)} UTC' if when else '', e(eid)) if x)
     links = [f'<a class="dl" href="{e(src)}" download>Download CSV</a>']
-    links += [f'<a href="{p}">{t}</a>' for p, t in (('map.html', 'map'), ('vibration.html', 'vibration'),
-              ('arrivals.html', 'arrivals')) if os.path.exists(os.path.join(folder, p))]
+    links += [f'<a href="{p}">{t}</a>' for p, t in (('map.html', 'map'), ('products/index.html', 'products'),
+              ('vibration.html', 'vibration'), ('arrivals.html', 'arrivals'))
+              if os.path.exists(os.path.join(folder, p))]
     links += [f'<a href="{d}">{t.lower()}</a>' for s2, d, t in TABLES
               if d != dst and os.path.exists(os.path.join(folder, s2))]
     links.append('<a href="../../index.html">all events</a>')
@@ -331,6 +337,8 @@ def build_index():
                     f'<td>{e(ev.get("place") or "")}<div class="id">{e(s["id"])}</div></td><td class="n">{s["n"]}</td>'
                     f'<td>{badges}</td><td class="l"><a href="events/{e(s["id"])}/map.html">map</a> '
                     f'<a href="events/{e(s["id"])}/survey.html">table</a> '
+                    + (f'<a href="events/{e(s["id"])}/products/index.html">products</a> '
+                       if os.path.exists(os.path.join(EVENTS, s['id'], 'products', 'index.html')) else '') +
                     f'<a href="events/{e(s["id"])}/survey.csv" download title="the table as CSV">csv</a></td></tr>')
     legend = ''.join(f'<span class="b" style="--c:{c}"></span>{e(name)} ' for _, (name, c) in SEVERITY.items())
     body = ''.join(rows) or '<tr><td colspan="6">No events yet.</td></tr>'

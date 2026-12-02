@@ -1,0 +1,6 @@
+camera_id,name,lat,lon,distance_km,video_fps,frequency_hz,concentration,peak_px,rms_px,roll_rms_mrad,impulsive,kicks_per_s,mount_frequency_hz,mount_resonant,objects,object_frequencies_hz,arrival_quality,p_s,s_s,stream_delay_s,stream_delay_rough_s
+0003,SkidRow_Cam2_Weingart,34.043,-118.246,8.4,30.0,1.38,0.57,0.163,0.022,0.015,False,0.0,2.5,True,0,,S only,,6.8,1.23,
+0009,LAX_Runways_24,33.95,-118.4,22.4,30.0,7.75,0.95,6.465,1.436,1.061,False,0.11,7.75,True,0,,ambiguous,,8.9,,
+0012,Mount_Wilson,34.224,-118.057,26.2,30.0,8.38,0.25,3.33,0.293,0.311,True,1.29,8.38,False,0,,P and S,3.67,7.07,0.46,
+0019,Venice_Vive_Boardwalk,33.987,-118.473,28.3,30.0,9.5,0.73,0.157,0.017,0.032,False,0.24,9.5,True,0,,P and S,16.06,20.03,5.74,
+1004,Caltrans_D7_I10_Fremont_Ave,34.0689,-118.151,7.1,15.0,5.0,0.88,0.846,0.15,0.208,False,0.0,5.0,True,0,,S only,,8.87,1.74,

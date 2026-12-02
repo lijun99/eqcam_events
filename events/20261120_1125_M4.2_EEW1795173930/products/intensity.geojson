@@ -1,0 +1,168 @@
+{
+ "type": "FeatureCollection",
+ "event": {
+  "event_id": "20261120_1125_M4.2_EEW1795173930",
+  "origin_utc": "2026-11-20T11:25:35.140Z",
+  "lat": 34.0063,
+  "lon": -118.1665,
+  "depth_km": 15.45,
+  "magnitude": 3.94,
+  "magnitude_type": "Mw",
+  "place": "1 km NW of Commerce, CA (East Los Angeles)",
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41364111"
+ },
+ "sigma_base": 1.0,
+ "sigma_min": 0.6,
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -118.246,
+     34.043
+    ]
+   },
+   "properties": {
+    "camera_id": "0003",
+    "name": "SkidRow_Cam2_Weingart",
+    "lat": 34.043,
+    "lon": -118.246,
+    "distance_km": 8.4,
+    "mmi_kind": "upper bound",
+    "intensity_mmi": "IV",
+    "mmi_confidence": 50,
+    "mmi": 4,
+    "sigma": null,
+    "to_shakemap": false,
+    "cell": null,
+    "note": "upper bound: a check, not ShakeMap data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -118.3387,
+     34.1016
+    ]
+   },
+   "properties": {
+    "camera_id": "0006",
+    "name": "Hollywood_Blvd_LATimes",
+    "lat": 34.1016,
+    "lon": -118.3387,
+    "distance_km": 19.1,
+    "mmi_kind": "upper bound",
+    "intensity_mmi": "V",
+    "mmi_confidence": 40,
+    "mmi": 5,
+    "sigma": null,
+    "to_shakemap": false,
+    "cell": null,
+    "note": "upper bound: a check, not ShakeMap data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -118.4,
+     33.95
+    ]
+   },
+   "properties": {
+    "camera_id": "0009",
+    "name": "LAX_Runways_24",
+    "lat": 33.95,
+    "lon": -118.4,
+    "distance_km": 22.4,
+    "mmi_kind": "not constrained",
+    "intensity_mmi": "",
+    "mmi_confidence": 0,
+    "mmi": null,
+    "sigma": null,
+    "to_shakemap": false,
+    "cell": null,
+    "note": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -118.057,
+     34.224
+    ]
+   },
+   "properties": {
+    "camera_id": "0012",
+    "name": "Mount_Wilson",
+    "lat": 34.224,
+    "lon": -118.057,
+    "distance_km": 26.2,
+    "mmi_kind": "not constrained",
+    "intensity_mmi": "",
+    "mmi_confidence": 0,
+    "mmi": null,
+    "sigma": null,
+    "to_shakemap": false,
+    "cell": null,
+    "note": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -118.473,
+     33.987
+    ]
+   },
+   "properties": {
+    "camera_id": "0019",
+    "name": "Venice_Vive_Boardwalk",
+    "lat": 33.987,
+    "lon": -118.473,
+    "distance_km": 28.3,
+    "mmi_kind": "upper bound",
+    "intensity_mmi": "V",
+    "mmi_confidence": 40,
+    "mmi": 5,
+    "sigma": null,
+    "to_shakemap": false,
+    "cell": null,
+    "note": "upper bound: a check, not ShakeMap data"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -118.151,
+     34.0689
+    ]
+   },
+   "properties": {
+    "camera_id": "1004",
+    "name": "Caltrans_D7_I10_Fremont_Ave",
+    "lat": 34.0689,
+    "lon": -118.151,
+    "distance_km": 7.1,
+    "mmi_kind": "not constrained",
+    "intensity_mmi": "",
+    "mmi_confidence": 0,
+    "mmi": null,
+    "sigma": null,
+    "to_shakemap": false,
+    "cell": null,
+    "note": ""
+   }
+  }
+ ]
+}

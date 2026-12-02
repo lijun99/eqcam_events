@@ -1,0 +1,7 @@
+camera_id,name,lat,lon,distance_km,mmi_kind,intensity_mmi,mmi_confidence,mmi,sigma,to_shakemap,cell,note
+0003,SkidRow_Cam2_Weingart,34.043,-118.246,8.4,upper bound,IV,50,4,,False,,"upper bound: a check, not ShakeMap data"
+0006,Hollywood_Blvd_LATimes,34.1016,-118.3387,19.1,upper bound,V,40,5,,False,,"upper bound: a check, not ShakeMap data"
+0009,LAX_Runways_24,33.95,-118.4,22.4,not constrained,,0,,,False,,
+0012,Mount_Wilson,34.224,-118.057,26.2,not constrained,,0,,,False,,
+0019,Venice_Vive_Boardwalk,33.987,-118.473,28.3,upper bound,V,40,5,,False,,"upper bound: a check, not ShakeMap data"
+1004,Caltrans_D7_I10_Fremont_Ave,34.0689,-118.151,7.1,not constrained,,0,,,False,,
